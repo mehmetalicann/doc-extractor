@@ -1,0 +1,25 @@
+# İlerleme: Proje 1, Belge Bilgi Çıkarıcı
+
+Hedef: Türkçe fatura metinlerinden/PDF'lerinden alanları (satıcı, alıcı, fatura no, tarih, kalemler, KDV, toplam) doğrulanmış JSON olarak çıkaran, ölçülmüş ve yayına hazır bir servis. Başarı ölçütü: eval setinde alan bazlı doğruluk ≥ %85.
+
+- [x] Adım 0: Ortam kurulumu (Windows'ta proje klasörü, Python sanal ortamı `.venv`, Ollama for Windows, 8 GB VRAM'e uygun JSON'da iyi bir 7–8B modelin web'de araştırılıp seçilmesi, git)
+      Konu: Yerel LLM çalıştırma, kuantizasyon, VRAM hesabı
+- [ ] Adım 1: LLM temelleri ve ilk çağrı (Ollama API, token, context window, temperature)
+      Konu: LLM nasıl çalışır, inference parametreleri
+- [ ] Adım 2: Prompt tasarımı (system prompt, few-shot, Türkçe fatura alanları)
+      Konu: Prompt engineering temelleri
+- [ ] Adım 3: Yapılandırılmış çıktı (JSON şeması, Pydantic modeli, doğrulama, hata olunca yeniden deneme)
+      Konu: Structured outputs, JSON mode, validation
+- [ ] Adım 4: Belge girişi (PDF'ten metin çıkarma; taranmış PDF için OCR seçeneği)
+      Konu: Doküman işleme, metin çıkarma vs OCR
+- [ ] Adım 5: Sentetik eval seti (20–30 Türkçe fatura) ve ölçüm
+      Konu: LLM değerlendirme, alan bazlı metrikler
+- [ ] Adım 6: İyileştirme ve karşılaştırma (prompt v2, yerel model vs Gemini ücretsiz katman)
+      Konu: Deney tasarımı, hata analizi
+- [ ] Adım 7: FastAPI servisi + pytest testleri
+      Konu: LLM'i API olarak sunmak, test
+- [ ] Adım 8: Docker + README (portfolyo-readme)
+      Konu: Konteynerleştirme, dokümantasyon
+
+## Öğrendiklerim
+- **Adım 0:** `FP16` hassasiyetindeki 7–8B modeller ~14–16 GB VRAM gerektirdiği için 8 GB VRAM'e sığmaz; `Q4_K_M` kuantizasyonu ile ağırlıklar ~4.7–5.2 GB aralığına iner. GPU belleği yalnızca ağırlıklardan değil `KV Cache` (`num_ctx`) ve çalışma zamanı payından oluşur. RTX 4060 (8188 MiB) üzerinde `qwen2.5:7b` (`num_ctx=4096`) `4856 MiB` toplam kullanımla `%100 GPU` olarak çalıştı ve ~3.1 GB boş VRAM kaldı. (Alıştırma ve mini sınavlar proje sonuna ertelendi.)

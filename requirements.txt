@@ -1,0 +1,2 @@
+# Ollama official Python client (checked on PyPI: 0.6.5)
+ollama==0.6.5
