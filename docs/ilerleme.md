@@ -4,7 +4,7 @@ Hedef: Türkçe fatura metinlerinden/PDF'lerinden alanları (satıcı, alıcı, 
 
 - [x] Adım 0: Ortam kurulumu (Windows'ta proje klasörü, Python sanal ortamı `.venv`, Ollama for Windows, 8 GB VRAM'e uygun JSON'da iyi bir 7–8B modelin web'de araştırılıp seçilmesi, git)
       Konu: Yerel LLM çalıştırma, kuantizasyon, VRAM hesabı
-- [ ] Adım 1: LLM temelleri ve ilk çağrı (Ollama API, token, context window, temperature)
+- [x] Adım 1: LLM temelleri ve ilk çağrı (Ollama API, token, context window, temperature)
       Konu: LLM nasıl çalışır, inference parametreleri
 - [ ] Adım 2: Prompt tasarımı (system prompt, few-shot, Türkçe fatura alanları)
       Konu: Prompt engineering temelleri
@@ -23,3 +23,4 @@ Hedef: Türkçe fatura metinlerinden/PDF'lerinden alanları (satıcı, alıcı, 
 
 ## Öğrendiklerim
 - **Adım 0:** `FP16` hassasiyetindeki 7–8B modeller ~14–16 GB VRAM gerektirdiği için 8 GB VRAM'e sığmaz; `Q4_K_M` kuantizasyonu ile ağırlıklar ~4.7–5.2 GB aralığına iner. GPU belleği yalnızca ağırlıklardan değil `KV Cache` (`num_ctx`) ve çalışma zamanı payından oluşur. RTX 4060 (8188 MiB) üzerinde `qwen2.5:7b` (`num_ctx=4096`) `4856 MiB` toplam kullanımla `%100 GPU` olarak çalıştı ve ~3.1 GB boş VRAM kaldı. (Alıştırma ve mini sınavlar proje sonuna ertelendi.)
+- **Adım 1:** `src/llm_client.py` ile Ollama `Client.chat()` üzerinden token (`prompt_eval_count`, `eval_count`) ve hız (`tokens/s`) metrikleri ölçüldü. Kısa bir Türkçe fatura örneği chat şablonuyla `180` girdi token'ı tüketti ve yerel GPU'da ~`37–44 tok/s` hız verdi. `temperature=0.0` bile serbest metinde küçük ifade farkları gösterebildiği için sonraki adımlarda net prompt tasarımı ve JSON şema kilitlemenin önemi görüldü.
