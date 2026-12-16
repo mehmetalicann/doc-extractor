@@ -8,7 +8,7 @@ Hedef: Türkçe fatura metinlerinden/PDF'lerinden alanları (satıcı, alıcı, 
       Konu: LLM nasıl çalışır, inference parametreleri
 - [x] Adım 2: Prompt tasarımı (system prompt, few-shot, Türkçe fatura alanları)
       Konu: Prompt engineering temelleri
-- [ ] Adım 3: Yapılandırılmış çıktı (JSON şeması, Pydantic modeli, doğrulama, hata olunca yeniden deneme)
+- [x] Adım 3: Yapılandırılmış çıktı (JSON şeması, Pydantic modeli, doğrulama, hata olunca yeniden deneme)
       Konu: Structured outputs, JSON mode, validation
 - [ ] Adım 4: Belge girişi (PDF'ten metin çıkarma; taranmış PDF için OCR seçeneği)
       Konu: Doküman işleme, metin çıkarma vs OCR
@@ -25,3 +25,4 @@ Hedef: Türkçe fatura metinlerinden/PDF'lerinden alanları (satıcı, alıcı, 
 - **Adım 0:** `FP16` hassasiyetindeki 7–8B modeller ~14–16 GB VRAM gerektirdiği için 8 GB VRAM'e sığmaz; `Q4_K_M` kuantizasyonu ile ağırlıklar ~4.7–5.2 GB aralığına iner. GPU belleği yalnızca ağırlıklardan değil `KV Cache` (`num_ctx`) ve çalışma zamanı payından oluşur. RTX 4060 (8188 MiB) üzerinde `qwen2.5:7b` (`num_ctx=4096`) `4856 MiB` toplam kullanımla `%100 GPU` olarak çalıştı ve ~3.1 GB boş VRAM kaldı. (Alıştırma ve mini sınavlar proje sonuna ertelendi.)
 - **Adım 1:** `src/llm_client.py` ile Ollama `Client.chat()` üzerinden token (`prompt_eval_count`, `eval_count`) ve hız (`tokens/s`) metrikleri ölçüldü. Kısa bir Türkçe fatura örneği chat şablonuyla `180` girdi token'ı tüketti ve yerel GPU'da ~`37–44 tok/s` hız verdi. `temperature=0.0` bile serbest metinde küçük ifade farkları gösterebildiği için sonraki adımlarda net prompt tasarımı ve JSON şema kilitlemenin önemi görüldü.
 - **Adım 2:** `src/prompts.py` içinde 7 Türkçe fatura alanı, XML ayraçları (`<invoice>`, `<examples>`) ve `null` geri çekilme kuralı tanımlandı. `scripts/compare_prompts.py` deneyinde `sparse_invoice` üzerinde `zero-shot` `quantity: null` ve `unit_price: 480.0` hatası yaparken `few-shot` doğru şekilde `quantity: 2, unit_price: null, total: 480.0` çıkardı; bedeli ise +~525 girdi token'ı (`360→885`) oldu.
+- **Adım 3:** `src/schemas.py` içinde Pydantic v2 `InvoiceData` / `InvoiceItem` modelleri (`ge=0`, `date.fromisoformat` `YYYY-MM-DD` kontrolü) oluşturuldu. `src/llm_client.py` `format=InvoiceData.model_json_schema()` ve mesaj geçmişi desteği alacak şekilde genişletildi; `src/extractor.py` ise `model_validate_json()` + `ValidationError` geri beslemeli `max_retries=3` döngüsüyle hem canlı Ollama'da ilk denemede geçerli çıktı üretti hem simüle hata testinde 2. denemede toparladı.

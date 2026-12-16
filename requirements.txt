@@ -1,2 +1,4 @@
 # Ollama official Python client (checked on PyPI: 0.6.5)
 ollama==0.6.5
+# Data validation & JSON Schema generation (installed with ollama: 2.14.4)
+pydantic==2.14.4
