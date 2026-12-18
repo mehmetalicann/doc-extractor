@@ -1,0 +1,21 @@
+# Local environments & secrets (never bake into image)
+.venv/
+.env
+.env.*
+
+# Git & caches
+.git/
+.gitignore
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+
+# Docs, tests, scripts, and eval artifacts
+.agents/
+docs/
+eval/
+scripts/
+tests/
+AGENTS.md
+README.md
