@@ -9,6 +9,7 @@ from typing import Any
 
 from eval.metrics import FIELDS, score_prediction
 from src.extractor import extract_invoice
+from src.gemini_client import DEFAULT_GEMINI_MODEL, extract_invoice_gemini
 from src.llm_client import DEFAULT_MODEL
 
 EVAL_DIR = Path(__file__).parent
@@ -31,7 +32,12 @@ def append_results_row(row: str) -> None:
         fh.write(row + "\n")
 
 
-def run_evaluation(model: str, prompt_version: str) -> None:
+def run_evaluation(
+    model: str,
+    prompt_version: str,
+    provider: str = "ollama",
+    delay: float = 0.0,
+) -> None:
     """Execute extraction on every case in eval/data/ and report field metrics + top errors."""
     case_dirs = sorted(p for p in DATA_DIR.iterdir() if p.is_dir())
     if not case_dirs:
@@ -51,13 +57,28 @@ def run_evaluation(model: str, prompt_version: str) -> None:
         predicted: dict[str, Any] | None = None
         err_msg: str | None = None
         try:
-            out = extract_invoice(raw_text, model=model, use_few_shot=True)
+            if provider == "gemini":
+                out = extract_invoice_gemini(
+                    raw_text,
+                    model=model,
+                    use_few_shot=True,
+                    prompt_version=prompt_version,
+                )
+            else:
+                out = extract_invoice(
+                    raw_text,
+                    model=model,
+                    use_few_shot=True,
+                    prompt_version=prompt_version,
+                )
             predicted = out.data.model_dump()
         except (RuntimeError, ValueError) as exc:
             invalid_count += 1
             err_msg = str(exc)
         elapsed = time.perf_counter() - t0
         latencies.append(elapsed)
+        if delay > 0:
+            time.sleep(delay)
 
         scores = score_prediction(predicted, expected)
         for field, ok in scores.items():
@@ -109,10 +130,18 @@ def run_evaluation(model: str, prompt_version: str) -> None:
 
 def main() -> None:
     parser = argparse.ArgumentParser(description="Run invoice extraction eval suite.")
-    parser.add_argument("--model", default=DEFAULT_MODEL, help="Ollama model name")
-    parser.add_argument("--prompt-version", default="v1", help="Prompt version label for results.md")
+    parser.add_argument("--provider", choices=("ollama", "gemini"), default="ollama")
+    parser.add_argument("--model", default=None, help="Model name (defaults by provider)")
+    parser.add_argument("--prompt-version", default="v2", help="Prompt version label for results.md")
+    parser.add_argument("--delay", type=float, default=0.0, help="Seconds to wait between requests")
     args = parser.parse_args()
-    run_evaluation(model=args.model, prompt_version=args.prompt_version)
+    model = args.model or (DEFAULT_GEMINI_MODEL if args.provider == "gemini" else DEFAULT_MODEL)
+    run_evaluation(
+        model=model,
+        prompt_version=args.prompt_version,
+        provider=args.provider,
+        delay=args.delay,
+    )
 
 
 if __name__ == "__main__":

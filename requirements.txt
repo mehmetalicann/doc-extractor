@@ -8,3 +8,7 @@ pdfplumber==0.11.11
 rapidocr-onnxruntime==1.4.4
 # Synthetic PDF generation for testing without real personal data (checked on PyPI: 2.9.0)
 fpdf2==2.9.0
+# Google Gemini official Python SDK (checked on PyPI: 3.11.1)
+google-genai==3.11.1
+# Safe .env file loading for local secrets (checked on PyPI: 1.2.4)
+python-dotenv==1.2.4

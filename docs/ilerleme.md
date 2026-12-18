@@ -14,7 +14,7 @@ Hedef: Türkçe fatura metinlerinden/PDF'lerinden alanları (satıcı, alıcı, 
       Konu: Doküman işleme, metin çıkarma vs OCR
 - [x] Adım 5: Sentetik eval seti (20–30 Türkçe fatura) ve ölçüm
       Konu: LLM değerlendirme, alan bazlı metrikler
-- [ ] Adım 6: İyileştirme ve karşılaştırma (prompt v2, yerel model vs Gemini ücretsiz katman)
+- [x] Adım 6: İyileştirme ve karşılaştırma (prompt v2, yerel model vs Gemini ücretsiz katman)
       Konu: Deney tasarımı, hata analizi
 - [ ] Adım 7: FastAPI servisi + pytest testleri
       Konu: LLM'i API olarak sunmak, test
@@ -28,3 +28,4 @@ Hedef: Türkçe fatura metinlerinden/PDF'lerinden alanları (satıcı, alıcı, 
 - **Adım 3:** `src/schemas.py` içinde Pydantic v2 `InvoiceData` / `InvoiceItem` modelleri (`ge=0`, `date.fromisoformat` `YYYY-MM-DD` kontrolü) oluşturuldu. `src/llm_client.py` `format=InvoiceData.model_json_schema()` ve mesaj geçmişi desteği alacak şekilde genişletildi; `src/extractor.py` ise `model_validate_json()` + `ValidationError` geri beslemeli `max_retries=3` döngüsüyle hem canlı Ollama'da ilk denemede geçerli çıktı üretti hem simüle hata testinde 2. denemede toparladı.
 - **Adım 4:** `src/pdf_reader.py` ile hibrit belge okuma katmanı kuruldu: dijital PDF'ler `pdfplumber` (`layout=True`) ile doğrudan okunurken, karakter eşiği (<30) altındaki taranmış sayfalar 200 DPI görsele çevrilip tembel yüklenen (lazy) `RapidOCR` ile okundu. Sentetik dijital ve taranmış PDF testinde her iki akış da tüm tutar ve kalemleri eksiksiz `InvoiceData` olarak çıkardı; hafif ONNX OCR modelinde Türkçe diakritiklerin (`ş/ı -> s/i`) düzleşebildiği gerçek çıktı üzerinde gözlemlendi.
 - **Adım 5:** `eval/data/` altında 24 çeşitli sentetik Türkçe fatura (test sızıntısız) ve `eval/metrics.py` içinde Türkçe sayı/tarih/metin normalizasyonu kuruldu. `qwen2.5:7b` (`prompt v1`) baseline ölçümünde **%98.8** alan ortalaması, **%91.7** (22/24) tam eşleşme, **%0.0** geçersiz JSON ve **5.82 sn** ortalama süre elde edildi; kalan 2 hata (`inv_06` `"1 Sefer"` biriminin isimde kalması ve `inv_18` eksik `unit_price`'ın modelce `1900/2` hesaplanması) Adım 6 `prompt v2` için somut hedef oldu.
+- **Adım 6:** Tek değişken kuralıyla `src/prompts.py` içine 2 genel kural eklenerek `prompt v2` oluşturuldu. Deney 1'de `qwen2.5:7b` (`v2`) sıfır gerilemeyle **%100.0** alan ortalaması ve **%100.0** (24/24) tam eşleşmeye çıktı (`6.30 sn`). Deney 2'de `google-genai==3.11.1` + `gemini-3.5-flash-lite` (`v2`, ücretsiz katman) yine **%100.0** doğruluk verirken **3.71 sn** ortalama süreyle ~1.7 kat daha hızlı oldu; ancak gizlilik ve hız limiti olmaması sebebiyle varsayılan sağlayıcı yerel `qwen2.5:7b` olarak korundu.

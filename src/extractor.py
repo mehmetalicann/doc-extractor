@@ -35,6 +35,7 @@ def extract_invoice(
     model: str | None = None,
     use_few_shot: bool = True,
     max_retries: int = 3,
+    prompt_version: str = "v2",
     chat_fn: Callable[..., LLMResult] = chat_messages,
 ) -> ExtractionOutput:
     """Extract and validate Turkish invoice data, retrying on validation errors."""
@@ -43,7 +44,9 @@ def extract_invoice(
     if max_retries < 1:
         raise ValueError("max_retries must be at least 1")
 
-    system_prompt, user_prompt = build_extraction_prompt(invoice_text, use_few_shot=use_few_shot)
+    system_prompt, user_prompt = build_extraction_prompt(
+        invoice_text, use_few_shot=use_few_shot, version=prompt_version
+    )
     messages = [{"role": "system", "content": system_prompt}, {"role": "user", "content": user_prompt}]
     schema = InvoiceData.model_json_schema()
 
