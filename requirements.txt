@@ -2,3 +2,9 @@
 ollama==0.6.5
 # Data validation & JSON Schema generation (installed with ollama: 2.14.4)
 pydantic==2.14.4
+# Layout-aware digital PDF text extraction (checked on PyPI: 0.11.11)
+pdfplumber==0.11.11
+# Lightweight ONNX-based OCR for scanned PDFs (checked on PyPI: 1.4.4)
+rapidocr-onnxruntime==1.4.4
+# Synthetic PDF generation for testing without real personal data (checked on PyPI: 2.9.0)
+fpdf2==2.9.0

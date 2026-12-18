@@ -10,7 +10,7 @@ Hedef: Türkçe fatura metinlerinden/PDF'lerinden alanları (satıcı, alıcı, 
       Konu: Prompt engineering temelleri
 - [x] Adım 3: Yapılandırılmış çıktı (JSON şeması, Pydantic modeli, doğrulama, hata olunca yeniden deneme)
       Konu: Structured outputs, JSON mode, validation
-- [ ] Adım 4: Belge girişi (PDF'ten metin çıkarma; taranmış PDF için OCR seçeneği)
+- [x] Adım 4: Belge girişi (PDF'ten metin çıkarma; taranmış PDF için OCR seçeneği)
       Konu: Doküman işleme, metin çıkarma vs OCR
 - [ ] Adım 5: Sentetik eval seti (20–30 Türkçe fatura) ve ölçüm
       Konu: LLM değerlendirme, alan bazlı metrikler
@@ -26,3 +26,4 @@ Hedef: Türkçe fatura metinlerinden/PDF'lerinden alanları (satıcı, alıcı, 
 - **Adım 1:** `src/llm_client.py` ile Ollama `Client.chat()` üzerinden token (`prompt_eval_count`, `eval_count`) ve hız (`tokens/s`) metrikleri ölçüldü. Kısa bir Türkçe fatura örneği chat şablonuyla `180` girdi token'ı tüketti ve yerel GPU'da ~`37–44 tok/s` hız verdi. `temperature=0.0` bile serbest metinde küçük ifade farkları gösterebildiği için sonraki adımlarda net prompt tasarımı ve JSON şema kilitlemenin önemi görüldü.
 - **Adım 2:** `src/prompts.py` içinde 7 Türkçe fatura alanı, XML ayraçları (`<invoice>`, `<examples>`) ve `null` geri çekilme kuralı tanımlandı. `scripts/compare_prompts.py` deneyinde `sparse_invoice` üzerinde `zero-shot` `quantity: null` ve `unit_price: 480.0` hatası yaparken `few-shot` doğru şekilde `quantity: 2, unit_price: null, total: 480.0` çıkardı; bedeli ise +~525 girdi token'ı (`360→885`) oldu.
 - **Adım 3:** `src/schemas.py` içinde Pydantic v2 `InvoiceData` / `InvoiceItem` modelleri (`ge=0`, `date.fromisoformat` `YYYY-MM-DD` kontrolü) oluşturuldu. `src/llm_client.py` `format=InvoiceData.model_json_schema()` ve mesaj geçmişi desteği alacak şekilde genişletildi; `src/extractor.py` ise `model_validate_json()` + `ValidationError` geri beslemeli `max_retries=3` döngüsüyle hem canlı Ollama'da ilk denemede geçerli çıktı üretti hem simüle hata testinde 2. denemede toparladı.
+- **Adım 4:** `src/pdf_reader.py` ile hibrit belge okuma katmanı kuruldu: dijital PDF'ler `pdfplumber` (`layout=True`) ile doğrudan okunurken, karakter eşiği (<30) altındaki taranmış sayfalar 200 DPI görsele çevrilip tembel yüklenen (lazy) `RapidOCR` ile okundu. Sentetik dijital ve taranmış PDF testinde her iki akış da tüm tutar ve kalemleri eksiksiz `InvoiceData` olarak çıkardı; hafif ONNX OCR modelinde Türkçe diakritiklerin (`ş/ı -> s/i`) düzleşebildiği gerçek çıktı üzerinde gözlemlendi.
