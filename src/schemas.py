@@ -30,7 +30,10 @@ class InvoiceData(BaseModel):
         """Ensure non-null dates strictly follow YYYY-MM-DD calendar format."""
         if value is None:
             return None
-        if len(value) != 10:
+        cleaned = value.strip()
+        if not cleaned:
+            return None
+        if len(cleaned) != 10:
             raise ValueError("date must be in YYYY-MM-DD format")
-        dt_date.fromisoformat(value)
-        return value
+        dt_date.fromisoformat(cleaned)
+        return cleaned

@@ -69,10 +69,19 @@ def _normalize_item(item: dict[str, Any]) -> tuple[str, float | None, float | No
     )
 
 
+def _item_sort_key(item: tuple[str, float | None, float | None, float | None]) -> tuple[str, float, float, float]:
+    return (
+        item[0],
+        -1.0 if item[1] is None else item[1],
+        -1.0 if item[2] is None else item[2],
+        -1.0 if item[3] is None else item[3],
+    )
+
+
 def items_equal(pred_items: list[dict[str, Any]] | None, exp_items: list[dict[str, Any]] | None) -> bool:
     """Compare two line-item lists order-insensitively with numeric tolerance."""
-    p_list = sorted((_normalize_item(i) for i in (pred_items or [])), key=lambda x: x[0])
-    e_list = sorted((_normalize_item(i) for i in (exp_items or [])), key=lambda x: x[0])
+    p_list = sorted((_normalize_item(i) for i in (pred_items or [])), key=_item_sort_key)
+    e_list = sorted((_normalize_item(i) for i in (exp_items or [])), key=_item_sort_key)
     if len(p_list) != len(e_list):
         return False
     for p_item, e_item in zip(p_list, e_list):

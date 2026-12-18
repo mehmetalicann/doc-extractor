@@ -79,7 +79,14 @@ def health() -> dict[str, str]:
     return {"status": "ok", "default_model": DEFAULT_MODEL}
 
 
-@app.post("/extract/text", response_model=ExtractResponse)
+@app.post(
+    "/extract/text",
+    response_model=ExtractResponse,
+    responses={
+        400: {"description": "Empty or invalid invoice text"},
+        502: {"description": "Upstream LLM provider error"},
+    },
+)
 def extract_from_text(req: TextExtractRequest) -> ExtractResponse:
     """Extract structured invoice data from plain text (runs in FastAPI threadpool)."""
     if not req.text.strip():
@@ -94,7 +101,16 @@ def extract_from_text(req: TextExtractRequest) -> ExtractResponse:
     )
 
 
-@app.post("/extract/pdf", response_model=PDFExtractResponse)
+@app.post(
+    "/extract/pdf",
+    response_model=PDFExtractResponse,
+    responses={
+        400: {"description": "Unsupported file type, empty upload, or unreadable PDF"},
+        413: {"description": "PDF exceeds 10 MB upload limit"},
+        422: {"description": "No readable text found in PDF"},
+        502: {"description": "Upstream LLM provider error"},
+    },
+)
 def extract_from_pdf(
     file: UploadFile = File(...),
     provider: Literal["ollama", "gemini"] = Query(default="ollama"),
@@ -107,7 +123,7 @@ def extract_from_pdf(
     if not filename.endswith(".pdf") and file.content_type != "application/pdf":
         raise HTTPException(status_code=400, detail="Only PDF files are supported")
 
-    raw_bytes = file.file.read()
+    raw_bytes = file.file.read(MAX_PDF_BYTES + 1)
     if not raw_bytes:
         raise HTTPException(status_code=400, detail="Uploaded PDF file is empty")
     if len(raw_bytes) > MAX_PDF_BYTES:

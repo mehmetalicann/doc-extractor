@@ -3,8 +3,11 @@
 from dataclasses import dataclass
 import os
 from typing import Any, Sequence
+
+from dotenv import load_dotenv
 from ollama import Client
 
+load_dotenv()
 DEFAULT_HOST = os.getenv("OLLAMA_HOST", "http://localhost:11434")
 DEFAULT_MODEL = os.getenv("OLLAMA_MODEL", "qwen2.5:7b")
 
