@@ -1,0 +1,16 @@
+{
+  "vendor": "Konya Tarim Makinalari A.S.",
+  "buyer": "Orta Anadolu Ciftligi",
+  "invoice_no": "KNY-2026-77",
+  "date": "2026-08-01",
+  "items": [
+    {
+      "name": "Sulama Pompasi Bakimi",
+      "quantity": 1.0,
+      "unit_price": 2800.0,
+      "total": 2800.0
+    }
+  ],
+  "tax_amount": 560.0,
+  "total_amount": 3360.0
+}

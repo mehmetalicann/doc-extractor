@@ -1,0 +1,16 @@
+{
+  "vendor": "Toros Nakliyat Ltd. Şti.",
+  "buyer": "Beyaz Mobilya A.Ş.",
+  "invoice_no": "TRS-2026-302",
+  "date": "2026-04-18",
+  "items": [
+    {
+      "name": "Ankara-İstanbul Parça Yük Taşıma",
+      "quantity": 1.0,
+      "unit_price": 6250.5,
+      "total": 6250.5
+    }
+  ],
+  "tax_amount": 1250.1,
+  "total_amount": 7500.6
+}

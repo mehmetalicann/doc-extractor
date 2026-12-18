@@ -1,0 +1,16 @@
+{
+  "vendor": "Rota Turizm Seyahat Acentesi",
+  "buyer": "Elif Yılmaz",
+  "invoice_no": "RTY-2026-083",
+  "date": "2026-11-08",
+  "items": [
+    {
+      "name": "Otel Konaklama",
+      "quantity": 3.0,
+      "unit_price": 2100.0,
+      "total": 6300.0
+    }
+  ],
+  "tax_amount": 630.0,
+  "total_amount": 6930.0
+}

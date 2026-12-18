@@ -1,0 +1,22 @@
+{
+  "vendor": "Trakya Tekstil San. A.Ş.",
+  "buyer": "Moda Vitrin Mağazacılık Ltd. Şti.",
+  "invoice_no": "TRK-2026-0912",
+  "date": "2026-06-21",
+  "items": [
+    {
+      "name": "Pamuklu Tişört",
+      "quantity": 25.0,
+      "unit_price": 220.0,
+      "total": 5500.0
+    },
+    {
+      "name": "Keten Gömlek",
+      "quantity": 10.0,
+      "unit_price": 480.0,
+      "total": 4800.0
+    }
+  ],
+  "tax_amount": 1030.0,
+  "total_amount": 11330.0
+}

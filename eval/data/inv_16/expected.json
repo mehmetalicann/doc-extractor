@@ -1,0 +1,22 @@
+{
+  "vendor": "İzmit Kimya Sanayi A.Ş.",
+  "buyer": "Boya Dünyası Tic. Ltd. Şti.",
+  "invoice_no": "IZM-2026-0520",
+  "date": "2026-09-05",
+  "items": [
+    {
+      "name": "Solvent Bidon 20L",
+      "quantity": 4.0,
+      "unit_price": 1350.0,
+      "total": 5400.0
+    },
+    {
+      "name": "Koruyucu Eldiven",
+      "quantity": 5.0,
+      "unit_price": 90.0,
+      "total": 450.0
+    }
+  ],
+  "tax_amount": 1170.0,
+  "total_amount": 7020.0
+}

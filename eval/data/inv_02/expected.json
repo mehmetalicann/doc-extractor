@@ -1,0 +1,22 @@
+{
+  "vendor": "Pınar Medikal San. Tic. A.Ş.",
+  "buyer": "Umut Polikliniği",
+  "invoice_no": "PNR20260045",
+  "date": "2026-02-15",
+  "items": [
+    {
+      "name": "Steril Eldiven Kutusu",
+      "quantity": 5.0,
+      "unit_price": 180.0,
+      "total": 900.0
+    },
+    {
+      "name": "Yüz Maskesi Paketi",
+      "quantity": 10.0,
+      "unit_price": 45.0,
+      "total": 450.0
+    }
+  ],
+  "tax_amount": 135.0,
+  "total_amount": 1485.0
+}

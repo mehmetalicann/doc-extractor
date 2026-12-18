@@ -1,0 +1,16 @@
+{
+  "vendor": "Marmaris Yat Bakım Atölyesi",
+  "buyer": "Ege Marin Kulübü",
+  "invoice_no": "MYB-2026-014",
+  "date": "2026-12-02",
+  "items": [
+    {
+      "name": "Tekne Zehirli Boya Uygulaması",
+      "quantity": 2.5,
+      "unit_price": 1200.0,
+      "total": 3000.0
+    }
+  ],
+  "tax_amount": 600.0,
+  "total_amount": 3600.0
+}

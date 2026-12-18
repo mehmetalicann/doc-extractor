@@ -1,0 +1,22 @@
+{
+  "vendor": "Doğu Veri Merkezi A.Ş.",
+  "buyer": "Yeni Nesil Fintech A.Ş.",
+  "invoice_no": "DVM-2026-1024",
+  "date": "2026-12-14",
+  "items": [
+    {
+      "name": "Kabin Kiralama (42U)",
+      "quantity": 1.0,
+      "unit_price": 12000.0,
+      "total": 12000.0
+    },
+    {
+      "name": "10 Gbps Hat Ücreti",
+      "quantity": 1.0,
+      "unit_price": 3500.0,
+      "total": 3500.0
+    }
+  ],
+  "tax_amount": 3100.0,
+  "total_amount": 18600.0
+}

@@ -1,0 +1,6 @@
+Fatura No: ANK-993 | Tarih: 17.09.2026
+Satıcı: Başkent Hukuk Danışmanlık
+Alıcı: Vega Teknoloji A.Ş.
+Sözleşme İnceleme Hizmeti - 1 Adet - 8.500,00 TRY
+KDV (%20): 1.700,00 TRY
+Genel Toplam: 10.200,00 TRY

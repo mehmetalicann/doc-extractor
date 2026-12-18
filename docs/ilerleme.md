@@ -12,7 +12,7 @@ Hedef: Türkçe fatura metinlerinden/PDF'lerinden alanları (satıcı, alıcı, 
       Konu: Structured outputs, JSON mode, validation
 - [x] Adım 4: Belge girişi (PDF'ten metin çıkarma; taranmış PDF için OCR seçeneği)
       Konu: Doküman işleme, metin çıkarma vs OCR
-- [ ] Adım 5: Sentetik eval seti (20–30 Türkçe fatura) ve ölçüm
+- [x] Adım 5: Sentetik eval seti (20–30 Türkçe fatura) ve ölçüm
       Konu: LLM değerlendirme, alan bazlı metrikler
 - [ ] Adım 6: İyileştirme ve karşılaştırma (prompt v2, yerel model vs Gemini ücretsiz katman)
       Konu: Deney tasarımı, hata analizi
@@ -27,3 +27,4 @@ Hedef: Türkçe fatura metinlerinden/PDF'lerinden alanları (satıcı, alıcı, 
 - **Adım 2:** `src/prompts.py` içinde 7 Türkçe fatura alanı, XML ayraçları (`<invoice>`, `<examples>`) ve `null` geri çekilme kuralı tanımlandı. `scripts/compare_prompts.py` deneyinde `sparse_invoice` üzerinde `zero-shot` `quantity: null` ve `unit_price: 480.0` hatası yaparken `few-shot` doğru şekilde `quantity: 2, unit_price: null, total: 480.0` çıkardı; bedeli ise +~525 girdi token'ı (`360→885`) oldu.
 - **Adım 3:** `src/schemas.py` içinde Pydantic v2 `InvoiceData` / `InvoiceItem` modelleri (`ge=0`, `date.fromisoformat` `YYYY-MM-DD` kontrolü) oluşturuldu. `src/llm_client.py` `format=InvoiceData.model_json_schema()` ve mesaj geçmişi desteği alacak şekilde genişletildi; `src/extractor.py` ise `model_validate_json()` + `ValidationError` geri beslemeli `max_retries=3` döngüsüyle hem canlı Ollama'da ilk denemede geçerli çıktı üretti hem simüle hata testinde 2. denemede toparladı.
 - **Adım 4:** `src/pdf_reader.py` ile hibrit belge okuma katmanı kuruldu: dijital PDF'ler `pdfplumber` (`layout=True`) ile doğrudan okunurken, karakter eşiği (<30) altındaki taranmış sayfalar 200 DPI görsele çevrilip tembel yüklenen (lazy) `RapidOCR` ile okundu. Sentetik dijital ve taranmış PDF testinde her iki akış da tüm tutar ve kalemleri eksiksiz `InvoiceData` olarak çıkardı; hafif ONNX OCR modelinde Türkçe diakritiklerin (`ş/ı -> s/i`) düzleşebildiği gerçek çıktı üzerinde gözlemlendi.
+- **Adım 5:** `eval/data/` altında 24 çeşitli sentetik Türkçe fatura (test sızıntısız) ve `eval/metrics.py` içinde Türkçe sayı/tarih/metin normalizasyonu kuruldu. `qwen2.5:7b` (`prompt v1`) baseline ölçümünde **%98.8** alan ortalaması, **%91.7** (22/24) tam eşleşme, **%0.0** geçersiz JSON ve **5.82 sn** ortalama süre elde edildi; kalan 2 hata (`inv_06` `"1 Sefer"` biriminin isimde kalması ve `inv_18` eksik `unit_price`'ın modelce `1900/2` hesaplanması) Adım 6 `prompt v2` için somut hedef oldu.

@@ -1,0 +1,22 @@
+{
+  "vendor": "Ege Solar Mühendislik Ltd. Şti.",
+  "buyer": "Atlas Enerji A.Ş.",
+  "invoice_no": "EGE-2026-889",
+  "date": "2026-03-12",
+  "items": [
+    {
+      "name": "Güneş Paneli Bakımı",
+      "quantity": 2.0,
+      "unit_price": 1750.0,
+      "total": 3500.0
+    },
+    {
+      "name": "İnvertör Testi",
+      "quantity": 1.0,
+      "unit_price": 1000.0,
+      "total": 1000.0
+    }
+  ],
+  "tax_amount": 900.0,
+  "total_amount": 5400.0
+}

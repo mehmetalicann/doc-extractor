@@ -1,0 +1,16 @@
+{
+  "vendor": "Zirve Temizlik Hizmetleri",
+  "buyer": "Panorama Plaza Yönetimi",
+  "invoice_no": "ZRV-550",
+  "date": "2026-05-02",
+  "items": [
+    {
+      "name": "Ofis Genel Temizliği",
+      "quantity": 4.0,
+      "unit_price": 1100.0,
+      "total": 4400.0
+    }
+  ],
+  "tax_amount": 880.0,
+  "total_amount": 5280.0
+}

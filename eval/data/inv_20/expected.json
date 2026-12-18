@@ -1,0 +1,22 @@
+{
+  "vendor": "Siber Kalkan Güvenlik A.Ş.",
+  "buyer": "Finansal Çözümler A.Ş.",
+  "invoice_no": "SKG-2026-701",
+  "date": "2026-10-27",
+  "items": [
+    {
+      "name": "Sızma Testi (Penetration Test)",
+      "quantity": 1.0,
+      "unit_price": 14500.0,
+      "total": 14500.0
+    },
+    {
+      "name": "Güvenlik Raporlama",
+      "quantity": 1.0,
+      "unit_price": 2500.0,
+      "total": 2500.0
+    }
+  ],
+  "tax_amount": 3400.0,
+  "total_amount": 20400.0
+}

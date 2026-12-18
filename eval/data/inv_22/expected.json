@@ -1,0 +1,22 @@
+{
+  "vendor": "Lodos Elektrik Malzemeleri Ltd. Şti.",
+  "buyer": "Şafak Yapı Kooperatifi",
+  "invoice_no": "LDS-519",
+  "date": "2026-11-19",
+  "items": [
+    {
+      "name": "LED Panel Armatür",
+      "quantity": 12.0,
+      "unit_price": 275.0,
+      "total": 3300.0
+    },
+    {
+      "name": "Bakır Kablo (Metre)",
+      "quantity": 50.0,
+      "unit_price": 32.0,
+      "total": 1600.0
+    }
+  ],
+  "tax_amount": 980.0,
+  "total_amount": 5880.0
+}

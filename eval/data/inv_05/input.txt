@@ -1,0 +1,9 @@
+e-ARŞİV FATURA
+Satıcı: Kanyon Elektronik Tic. A.Ş. | IBAN: TR120001000200030004000506
+Alıcı: Mert Kaya
+Fatura No: KYN-7741 | Tarih: 2026-04-09
+Ürün: Mekanik Klavye | Miktar: 1 | Birim Fiyat: 2.200,00 TL | Tutar: 2.200,00 TL
+Ürün: Kablosuz Fare | Miktar: 1 | Birim Fiyat: 800,00 TL | Tutar: 800,00 TL
+Ürün: USB-C Hub | Miktar: 2 | Birim Fiyat: 450,00 TL | Tutar: 900,00 TL
+KDV (%20): 780,00 TL
+GENEL TOPLAM: 4.680,00 TL

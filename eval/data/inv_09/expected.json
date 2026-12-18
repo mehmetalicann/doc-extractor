@@ -1,0 +1,16 @@
+{
+  "vendor": "SİMGE MATBAA VE BASKI",
+  "buyer": null,
+  "invoice_no": null,
+  "date": "2026-06-07",
+  "items": [
+    {
+      "name": "Kartvizit Baskısı",
+      "quantity": 500.0,
+      "unit_price": null,
+      "total": 750.0
+    }
+  ],
+  "tax_amount": null,
+  "total_amount": 750.0
+}

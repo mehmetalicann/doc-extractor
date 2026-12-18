@@ -1,0 +1,9 @@
+SAYIN: Atlas Enerji A.Ş.
+Düzenleme Tarihi: 12 Mart 2026
+Fatura Numarası: EGE-2026-889
+Satıcı Firma: Ege Solar Mühendislik Ltd. Şti.
+Kalemler:
+- Güneş Paneli Bakımı (2 adet x 1.750,00 TL): 3.500,00 TL
+- İnvertör Testi (1 adet x 1.000,00 TL): 1.000,00 TL
+KDV: 900,00 TL
+Toplam Ödenecek: 5.400,00 TL

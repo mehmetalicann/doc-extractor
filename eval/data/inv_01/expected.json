@@ -1,0 +1,16 @@
+{
+  "vendor": "Çınar Yazılım A.Ş.",
+  "buyer": "Doruk İnşaat Ltd. Şti.",
+  "invoice_no": "CNR-2026-0011",
+  "date": "2026-01-04",
+  "items": [
+    {
+      "name": "ERP Danışmanlık Hizmeti",
+      "quantity": 1.0,
+      "unit_price": 4500.0,
+      "total": 4500.0
+    }
+  ],
+  "tax_amount": 900.0,
+  "total_amount": 5400.0
+}

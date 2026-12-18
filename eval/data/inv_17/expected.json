@@ -1,0 +1,16 @@
+{
+  "vendor": "Başkent Hukuk Danışmanlık",
+  "buyer": "Vega Teknoloji A.Ş.",
+  "invoice_no": "ANK-993",
+  "date": "2026-09-17",
+  "items": [
+    {
+      "name": "Sözleşme İnceleme Hizmeti",
+      "quantity": 1.0,
+      "unit_price": 8500.0,
+      "total": 8500.0
+    }
+  ],
+  "tax_amount": 1700.0,
+  "total_amount": 10200.0
+}

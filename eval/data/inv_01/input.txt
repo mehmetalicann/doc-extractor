@@ -1,0 +1,6 @@
+SATICI: Çınar Yazılım A.Ş. | VKN: 3120045678
+ALICI: Doruk İnşaat Ltd. Şti.
+FATURA NO: CNR-2026-0011 | TARİH: 04.01.2026
+- ERP Danışmanlık Hizmeti | 1 Adet | Birim: 4.500,00 TL | Tutar: 4.500,00 TL
+KDV (%20): 900,00 TL
+GENEL TOPLAM: 5.400,00 TL

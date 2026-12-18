@@ -1,0 +1,16 @@
+{
+  "vendor": "Mavi Deniz Kafe ve Fırın",
+  "buyer": null,
+  "invoice_no": null,
+  "date": "2026-02-28",
+  "items": [
+    {
+      "name": "Filtre Kahve",
+      "quantity": 4.0,
+      "unit_price": null,
+      "total": 360.0
+    }
+  ],
+  "tax_amount": null,
+  "total_amount": 360.0
+}

@@ -1,0 +1,16 @@
+{
+  "vendor": "Gedik Tarım Ürünleri A.Ş.",
+  "buyer": "Lezzet Market Ltd. Şti.",
+  "invoice_no": "GDK-2026-019",
+  "date": "2026-05-19",
+  "items": [
+    {
+      "name": "Zeytinyağı 5L Teneke",
+      "quantity": 6.0,
+      "unit_price": 950.0,
+      "total": 5700.0
+    }
+  ],
+  "tax_amount": 57.0,
+  "total_amount": 5757.0
+}
