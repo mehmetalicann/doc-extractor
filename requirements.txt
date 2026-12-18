@@ -12,3 +12,8 @@ fpdf2==2.9.0
 google-genai==3.11.1
 # Safe .env file loading for local secrets (checked on PyPI: 1.2.4)
 python-dotenv==1.2.4
+# REST API framework, ASGI server, multipart uploads, and test runner (checked on PyPI)
+fastapi==0.168.2
+uvicorn==0.55.0
+python-multipart==0.0.34
+pytest==9.2.0
